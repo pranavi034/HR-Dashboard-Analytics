@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,172 +7,448 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
 
-    <!-- Sidebar -->
+    <!-- SIDEBAR -->
     <aside class="sidebar">
 
         <h2>HR Analytics</h2>
 
         <ul>
+            <li class="nav-item active" data-page="dashboard">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Dashboard</span>
+            </li>
 
-            <li><i class="fa-solid fa-chart-line"></i> Dashboard</li>
+            <li class="nav-item" data-page="employees">
+                <i class="fa-solid fa-users"></i>
+                <span>Employees</span>
+            </li>
 
-            <li><i class="fa-solid fa-users"></i> Employees</li>
+            <li class="nav-item" data-page="departments">
+                <i class="fa-solid fa-building"></i>
+                <span>Departments</span>
+            </li>
 
-            <li><i class="fa-solid fa-building"></i> Departments</li>
+            <li class="nav-item" data-page="reports">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Reports</span>
+            </li>
 
-            <li><i class="fa-solid fa-chart-pie"></i> Reports</li>
-
-            <li><i class="fa-solid fa-gear"></i> Settings</li>
-
+            <li class="nav-item" data-page="settings">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </li>
         </ul>
 
     </aside>
 
-    <!-- Main Content -->
 
-    <div class="main">
+    <!-- MAIN CONTENT -->
+    <main class="main">
 
         <header>
-
-            <h1>HR Analytics Dashboard</h1>
-
+            <h1 id="pageTitle">HR Analytics Dashboard</h1>
+            <p id="pageSubtitle">
+                Overview of employee and HR performance
+            </p>
         </header>
 
-        <!-- Cards -->
 
-        <section class="cards">
+        <!-- ================= DASHBOARD ================= -->
 
-            <div class="card">
+        <section id="dashboardPage" class="page-section">
 
-                <h3>Total Employees</h3>
+            <div class="cards">
 
-                <h2 id="totalEmployees">0</h2>
+                <div class="card">
+                    <div class="icon blue">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <div>
+                        <h3>Total Employees</h3>
+                        <h2 id="totalEmployees">0</h2>
+                    </div>
+                </div>
+
+
+                <div class="card">
+                    <div class="icon green">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+
+                    <div>
+                        <h3>New Hires</h3>
+                        <h2 id="newHires">0</h2>
+                    </div>
+                </div>
+
+
+                <div class="card">
+                    <div class="icon red">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </div>
+
+                    <div>
+                        <h3>Employee Turnover</h3>
+                        <h2 id="turnover">0%</h2>
+                    </div>
+                </div>
+
+
+                <div class="card">
+                    <div class="icon orange">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <h3>Average Tenure</h3>
+                        <h2 id="tenure">0 Years</h2>
+                    </div>
+                </div>
 
             </div>
 
-            <div class="card">
 
-                <h3>New Hires</h3>
+            <!-- CHARTS -->
 
-                <h2 id="newHires">0</h2>
+            <div class="charts">
 
-            </div>
+                <div class="chart-card">
+                    <h3>Department-wise Attendance</h3>
+                    <canvas id="attendanceChart"></canvas>
+                </div>
 
-            <div class="card">
 
-                <h3>Employee Turnover</h3>
+                <div class="chart-card">
+                    <h3>Gender Distribution</h3>
+                    <canvas id="genderChart"></canvas>
+                </div>
 
-                <h2 id="turnover">0%</h2>
 
-            </div>
+                <div class="chart-card">
+                    <h3>Age Distribution</h3>
+                    <canvas id="ageChart"></canvas>
+                </div>
 
-            <div class="card">
 
-                <h3>Average Tenure</h3>
+                <div class="chart-card">
+                    <h3>Performance Ratings</h3>
+                    <canvas id="performanceChart"></canvas>
+                </div>
 
-                <h2 id="tenure">0 Years</h2>
+
+                <div class="chart-card full-width">
+                    <h3>Salary & Compensation Analysis</h3>
+                    <canvas id="salaryChart"></canvas>
+                </div>
 
             </div>
 
         </section>
 
-        <!-- Charts -->
 
-        <section class="charts">
+        <!-- ================= EMPLOYEES ================= -->
 
-            <div class="chart-card">
+        <section id="employeesPage" class="page-section hidden">
 
-                <h3>Department-wise Attendance</h3>
+            <div class="sub-navigation">
 
-                <canvas id="attendanceChart"></canvas>
+                <button class="sub-btn active"
+                        data-employee-filter="all">
+                    All Employees
+                </button>
 
-            </div>
+                <button class="sub-btn"
+                        data-employee-filter="IT">
+                    IT
+                </button>
 
-            <div class="chart-card">
-
-                <h3>Gender Distribution</h3>
-
-                <canvas id="genderChart"></canvas>
-
-            </div>
-
-            <div class="chart-card">
-
-                <h3>Age Distribution</h3>
-
-                <canvas id="ageChart"></canvas>
+                <button class="sub-btn"
+                        data-employee-filter="NON-IT">
+                    NON-IT
+                </button>
 
             </div>
 
-            <div class="chart-card">
 
-                <h3>Performance Ratings</h3>
+            <div class="employee-section">
 
-                <canvas id="performanceChart"></canvas>
+                <div class="employee-header">
 
-            </div>
+                    <div>
+                        <h2>Employee Details</h2>
+                        <p id="employeeCount">0 employees</p>
+                    </div>
 
-            <div class="chart-card full-width">
 
-                <h3>Salary & Compensation Analysis</h3>
+                    <div class="employee-filters">
 
-                <canvas id="salaryChart"></canvas>
+                        <input
+                            type="text"
+                            id="employeeSearch"
+                            placeholder="Search employee name..."
+                        >
+
+
+                        <select id="departmentFilter">
+
+                            <option value="all">
+                                All Departments
+                            </option>
+
+                            <option value="Finance">
+                                Finance
+                            </option>
+
+                            <option value="HR">
+                                HR
+                            </option>
+
+                            <option value="IT">
+                                IT
+                            </option>
+
+                            <option value="Marketing">
+                                Marketing
+                            </option>
+
+                            <option value="Sales">
+                                Sales
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table id="employeeTable">
+
+                        <thead>
+
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Department</th>
+                                <th>Gender</th>
+                                <th>Age</th>
+                                <th>Attendance</th>
+                                <th>Rating</th>
+                                <th>Salary</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody></tbody>
+
+                    </table>
+
+                </div>
 
             </div>
 
         </section>
 
-        <!-- Employee Table -->
 
-        <section class="employee-section">
+        <!-- ================= DEPARTMENTS ================= -->
 
-            <h2>Employee Details</h2>
+        <section id="departmentsPage"
+                 class="page-section hidden">
 
-            <table id="employeeTable">
+            <div class="section-heading">
 
-                <thead>
+                <h2>Departments</h2>
 
-                    <tr>
+                <p>
+                    Select a department to view its employees.
+                </p>
 
-                        <th>ID</th>
+            </div>
 
-                        <th>Name</th>
 
-                        <th>Department</th>
+            <div id="departmentButtons"
+                 class="department-grid">
+            </div>
 
-                        <th>Gender</th>
 
-                        <th>Age</th>
+            <div id="departmentEmployees"
+                 class="employee-section hidden">
 
-                        <th>Attendance</th>
+                <div class="employee-header">
 
-                        <th>Rating</th>
+                    <div>
 
-                        <th>Salary</th>
+                        <h2 id="selectedDepartmentTitle">
+                            Department Employees
+                        </h2>
 
-                    </tr>
+                        <p id="departmentEmployeeCount"></p>
 
-                </thead>
+                    </div>
 
-                <tbody>
+                </div>
 
-                </tbody>
 
-            </table>
+                <div class="table-container">
+
+                    <table id="departmentTable">
+
+                        <thead>
+
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Department</th>
+                                <th>Gender</th>
+                                <th>Age</th>
+                                <th>Attendance</th>
+                                <th>Rating</th>
+                                <th>Salary</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
 
         </section>
 
-    </div>
+
+        <!-- ================= REPORTS ================= -->
+
+        <section id="reportsPage"
+                 class="page-section hidden">
+
+            <div class="section-heading">
+
+                <h2>Reports</h2>
+
+                <p>
+                    HR performance and workforce reports.
+                </p>
+
+            </div>
+
+
+            <div class="report-grid">
+
+                <div class="report-card">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                    <h3>Attendance Report</h3>
+
+                    <p>
+                        Average attendance across departments.
+                    </p>
+
+                    <strong id="attendanceReport"></strong>
+
+                </div>
+
+
+                <div class="report-card">
+
+                    <i class="fa-solid fa-star"></i>
+
+                    <h3>Performance Report</h3>
+
+                    <p>
+                        Distribution of employee performance ratings.
+                    </p>
+
+                    <strong id="performanceReport"></strong>
+
+                </div>
+
+
+                <div class="report-card">
+
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                    <h3>Salary Report</h3>
+
+                    <p>
+                        Average employee compensation.
+                    </p>
+
+                    <strong id="salaryReport"></strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SETTINGS ================= -->
+
+        <section id="settingsPage"
+                 class="page-section hidden">
+
+            <div class="settings-card">
+
+                <h2>Settings</h2>
+
+                <p>Dashboard settings</p>
+
+
+                <label class="setting-row">
+
+                    <span>
+                        Show employee statistics
+                    </span>
+
+                    <input type="checkbox" checked>
+
+                </label>
+
+
+                <label class="setting-row">
+
+                    <span>
+                        Show charts
+                    </span>
+
+                    <input type="checkbox" checked>
+
+                </label>
+
+
+                <label class="setting-row">
+
+                    <span>
+                        Enable notifications
+                    </span>
+
+                    <input type="checkbox">
+
+                </label>
+
+            </div>
+
+        </section>
+
+    </main>
+
 
     <script src="script.js"></script>
 
 </body>
-
 </html>
